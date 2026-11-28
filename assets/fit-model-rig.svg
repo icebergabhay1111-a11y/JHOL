@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 680" width="560" height="680" fill="none" role="img" aria-labelledby="v5-title v5-desc">
+<title id="v5-title">ThreadIQ layered outfit study</title>
+<desc id="v5-desc">An original editorial illustration of a standing model. Waist, hip, legs, hem and shoes use shared vector landmarks. Three outfits share the same pose.</desc>
+<defs>
+ <linearGradient id="v5-skin" x1="210" y1="90" x2="334" y2="385" gradientUnits="userSpaceOnUse"><stop stop-color="#DCAC87"/><stop offset=".54" stop-color="#C18D6C"/><stop offset="1" stop-color="#9C6B56"/></linearGradient>
+ <linearGradient id="v5-pants" x1="220" y1="390" x2="360" y2="640" gradientUnits="userSpaceOnUse"><stop stop-color="#3A423D"/><stop offset=".54" stop-color="#28332F"/><stop offset="1" stop-color="#1C2925"/></linearGradient>
+ <linearGradient id="v5-jacket" x1="214" y1="205" x2="358" y2="413" gradientUnits="userSpaceOnUse"><stop stop-color="#819077"/><stop offset=".45" stop-color="#536D59"/><stop offset="1" stop-color="#29483E"/></linearGradient>
+ <linearGradient id="v5-knit" x1="224" y1="210" x2="344" y2="418" gradientUnits="userSpaceOnUse"><stop stop-color="#526879"/><stop offset="1" stop-color="#213E4E"/></linearGradient>
+ <linearGradient id="v5-tee" x1="220" y1="210" x2="340" y2="398" gradientUnits="userSpaceOnUse"><stop stop-color="#F5F0E5"/><stop offset=".6" stop-color="#E4DCCB"/><stop offset="1" stop-color="#C7B9A1"/></linearGradient>
+ <linearGradient id="v5-hair" x1="235" y1="67" x2="335" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#3D3B37"/><stop offset="1" stop-color="#171E1C"/></linearGradient>
+ <filter id="v5-shadow" x="-45%" y="-300%" width="190%" height="650%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<!-- ANCHOR COORDINATES: midline x=280; waist y=390; hip y=431; crotch y=460; ankle y=613; floor y=646. -->
+<ellipse cx="280" cy="643" rx="116" ry="11" fill="#423B2E" opacity=".22" filter="url(#v5-shadow)"/>
+<g id="model-v5-rig" data-centerline="280" data-waist-y="390" data-hip-y="431" data-crotch-y="460" data-floor-y="646">
+  <!-- The rear arm and hand geometries stay fixed when the outfit switches. -->
+  <g id="v5-body-underlay" data-part="skin-and-back">
+   <path d="M214 235Q199 269 184 326L168 377Q173 390 187 389L207 338Q228 286 240 253Z" fill="url(#v5-skin)"/>
+   <path d="M343 234Q361 275 376 330L391 380Q386 393 372 389L354 338Q332 277 320 253Z" fill="url(#v5-skin)"/>
+   <path d="M251 167L249 204Q280 224 311 204L307 165Z" fill="url(#v5-skin)"/>
+   <path d="M248 183Q281 197 307 181L305 199Q280 211 251 199Z" fill="#94654D" opacity=".29"/>
+  </g>
+  <!-- Both legs start from the same y=420 hip band and land on one floor y=646. -->
+  <g id="v5-trouser-rig" data-part="pelvis-and-legs" data-waist-y="390" data-floor-y="646">
+   <path id="v5-leg-left" data-part="left-leg" d="M221 417Q216 441 217 471L208 603Q227 615 250 607L274 473L281 440L266 413Z" fill="url(#v5-pants)" stroke="#27342D" stroke-width="1.8"/>
+   <path id="v5-leg-right" data-part="right-leg" d="M279 415L294 440L304 475L310 605Q336 615 352 603L344 472Q347 440 339 417Z" fill="url(#v5-pants)" stroke="#27342D" stroke-width="1.8"/>
+   <path id="v5-pelvis" data-part="pelvis" d="M222 387Q279 382 338 387L343 424Q337 444 301 453L283 461L265 452Q233 445 218 427Z" fill="#303D36"/>
+   <path d="M224 403Q280 409 336 403" stroke="#879087" opacity=".55" stroke-width="2"/>
+   <path d="M280 410L280 453" stroke="#657168" stroke-width="2" opacity=".6"/>
+   <path d="M234 428Q231 466 227 484L217 587M326 429Q329 465 335 585" stroke="#9DA69B" opacity=".19" stroke-width="3"/>
+   <path d="M219 501Q232 507 260 502M299 501Q322 509 340 503" stroke="#B1B8AC" stroke-width="1.7" opacity=".18"/>
+   <path d="M214 588L208 603Q229 611 250 605M310 605Q335 610 351 604" stroke="#788379" stroke-width="2.5" opacity=".6"/>
+  </g>
+  <g id="v5-shoes" data-part="footwear" data-floor-y="646">
+    <path d="M210 598Q227 592 249 601L251 621Q252 628 242 633L193 637Q167 637 165 628Q167 620 191 612L210 604Z" fill="#212B26"/>
+    <path d="M312 601Q330 595 352 604L359 623Q368 635 351 638L307 636Q293 635 296 624L307 607Z" fill="#212B26"/>
+    <path d="M167 630Q205 635 250 630M297 633Q326 639 358 632" stroke="#D1CEBE" stroke-width="2.5" opacity=".88"/>
+    <path d="M209 612L235 612M210 619L236 619M317 612L343 616" stroke="#9FA79D" opacity=".74" stroke-width="2"/>
+  </g>
+  <!-- Hands are foreground of sleeves, regardless of outfit. -->
+  <g id="v5-hands" data-part="hands"><path d="M168 372Q162 390 169 411Q175 421 182 411L188 382Z" fill="url(#v5-skin)"/><path d="M375 380L382 409Q390 422 395 411Q400 390 388 373Z" fill="url(#v5-skin)"/><path d="M174 399L178 410M387 398L391 411" stroke="#875C48" stroke-width="1.8" opacity=".47"/></g>
+  <!-- Single shared torso mesh and fixed shoulder alignment for each outfit. -->
+  <g id="v5-torso-underlay" data-part="torso" data-waist-y="390">
+   <path d="M229 209Q247 198 251 200L280 215L309 200Q332 203 342 218L335 389Q281 406 222 389Z" fill="#DFD7C7"/>
+   <path d="M252 201Q281 224 308 201" stroke="#B8A993" stroke-width="2"/>
+  </g>
+  <!-- Garments are sibling layers: switching looks does not transform legs, hands or waist. -->
+  <g class="fashion-look look-jacket" data-part="outfit" data-hem-y="407">
+   <path d="M228 206Q208 207 196 232Q182 274 163 366L189 376L219 303L222 405Q277 422 343 404L343 304L372 376L396 363Q383 274 363 233Q354 213 330 206L309 199L280 215L248 198Z" fill="url(#v5-jacket)" stroke="#2F5141" stroke-width="2"/>
+   <path d="M221 216Q204 236 195 269L175 356L187 361L214 295Z" fill="#637966"/>
+   <path d="M341 215Q360 240 369 276L382 359L369 364L345 291Z" fill="#466452"/>
+   <path d="M248 198L280 215L266 244L236 218Z" fill="#A3AC98" stroke="#456353" stroke-width="1.4"/>
+   <path d="M309 198L280 215L294 244L324 218Z" fill="#879987" stroke="#3F5D4E" stroke-width="1.4"/>
+   <path d="M279 216L279 409" stroke="#243B30" stroke-width="3"/>
+   <path d="M287 219L285 407" stroke="#9BAB94" stroke-width="1.8" opacity=".85"/>
+   <g fill="#E4D5A8"><circle cx="282" cy="255" r="2.5"/><circle cx="282" cy="290" r="2.5"/><circle cx="282" cy="325" r="2.5"/><circle cx="282" cy="360" r="2.5"/><circle cx="282" cy="394" r="2.5"/></g>
+   <path d="M226 303L261 305L259 343L226 340ZM303 305L336 303L336 340L306 343Z" fill="#496452" stroke="#A8B49C" stroke-width="1.8"/>
+   <path d="M226 303L259 305M304 305L336 303M224 393Q280 411 342 393" stroke="#ADBEAA" stroke-width="2" opacity=".8"/>
+   <path d="M167 366L190 373M371 372L393 364" stroke="#213B31" stroke-width="5"/>
+   <path d="M217 249Q212 266 205 283M342 251Q350 269 353 284" stroke="#C3C9B9" stroke-width="6" opacity=".18"/>
+  </g>
+  <g class="fashion-look look-knit" data-part="outfit" data-hem-y="403">
+   <path d="M231 205Q205 210 193 234Q176 290 163 370L187 378L219 302L220 400Q279 419 341 400L341 302L373 378L398 369Q384 281 363 231Q349 208 328 205L310 200Q278 227 251 200Z" fill="url(#v5-knit)" stroke="#1F4050" stroke-width="2.2"/>
+   <path d="M247 199Q279 232 313 199L317 211Q281 247 242 213Z" fill="#203945"/>
+   <path d="M218 392Q279 409 343 392" stroke="#A3B9BC" stroke-width="10" opacity=".36"/>
+   <path d="M167 366L192 376M368 376L392 367" stroke="#B4C5C3" stroke-width="11" opacity=".22"/>
+   <g stroke="#E1EBE7" stroke-width="1.2" opacity=".11"><path d="M235 246L232 387M246 240L244 391M258 235L257 396M271 237L271 397M285 238L285 397M299 236L300 395M313 241L315 391M327 248L330 387"/></g>
+   <path d="M219 298Q278 314 341 297" stroke="#C6D1D0" opacity=".21" stroke-width="2"/>
+  </g>
+  <g class="fashion-look look-tee" data-part="outfit" data-hem-y="397">
+   <path d="M249 200Q279 227 308 200L329 205Q350 213 359 234L370 292L341 302L329 271L339 395Q279 412 220 395L230 272L216 302L186 292L199 235Q208 211 231 206Z" fill="url(#v5-tee)" stroke="#BBAF9B" stroke-width="2"/>
+   <path d="M244 201Q278 237 313 201" stroke="#B5A892" stroke-width="8" opacity=".7"/>
+   <path d="M188 285L216 296M341 296L369 285" stroke="#B4A68E" stroke-width="5" opacity=".6"/>
+   <path d="M222 388Q280 407 336 388" stroke="#B7AA98" stroke-width="2.5" opacity=".8"/>
+   <path d="M231 240Q235 313 230 377M331 245Q328 310 334 375" stroke="#FFFBF4" stroke-width="4" opacity=".23"/>
+  </g>
+  <g id="v5-head" data-part="head" transform="translate(50.4 33.3) scale(.82)">
+   <path d="M220 110Q220 65 269 61Q317 59 333 97Q344 132 326 157Q312 181 280 184Q250 182 232 162Q214 139 220 110Z" fill="url(#v5-skin)" stroke="#B58161" stroke-width="1.6"/>
+   <path d="M224 131Q215 120 213 134Q211 149 228 151M334 132Q344 121 348 136Q352 150 334 153" fill="url(#v5-skin)" stroke="#B58161" stroke-width="1.4"/>
+   <path d="M218 112Q212 89 230 72Q248 54 280 57Q316 55 331 75Q342 89 336 119L327 125L320 101Q293 104 276 88Q260 108 225 104L224 125Z" fill="url(#v5-hair)"/>
+   <path d="M229 84Q261 60 297 75" stroke="#777267" stroke-width="7" stroke-linecap="round" opacity=".28"/>
+   <path d="M246 128Q257 123 268 129M295 129Q309 123 320 129" stroke="#49342C" stroke-width="2.6" stroke-linecap="round"/>
+   <path d="M256 139L263 138M302 138L310 139" stroke="#3C322D" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M283 138Q279 152 280 158L287 158" stroke="#9E6C53" stroke-width="2" stroke-linecap="round"/>
+   <path d="M266 168Q280 174 296 166" stroke="#915E51" stroke-width="2.3" stroke-linecap="round"/>
+   <path d="M232 143Q231 158 243 165M321 144Q325 160 314 167" stroke="#EFBD9B" stroke-width="4" opacity=".24" stroke-linecap="round"/>
+  </g>
+  <!-- Vector-locked guides use the same viewBox as the anatomical anchor points. -->
+  <g class="v5-guide v5-guide-waist" data-part="guide" data-guide-y="390" aria-hidden="true">
+   <path d="M207 391H352" stroke="#EFF8DD" stroke-width="2.2" stroke-dasharray="5 6"/><circle cx="207" cy="391" r="4.5" fill="#F9F5E6"/><circle cx="352" cy="391" r="4.5" fill="#F9F5E6"/>
+   <path d="M208 381V401M351 381V401" stroke="#F9F5E6" stroke-width="1.6"/>
+  </g>
+  <g class="v5-guide v5-guide-hip" data-part="guide" data-guide-y="431" aria-hidden="true">
+   <path d="M207 431H351" stroke="#F9F5E6" stroke-width="2" stroke-dasharray="5 6"/><circle cx="207" cy="431" r="4" fill="#F5EEE0"/><circle cx="351" cy="431" r="4" fill="#F5EEE0"/>
+  </g>
+  <g class="v5-guide v5-guide-leg" data-part="guide" data-guide-y="613" aria-hidden="true">
+   <path d="M198 612H357" stroke="#F9F5E6" stroke-width="2" stroke-dasharray="5 6"/><circle cx="198" cy="612" r="4" fill="#F5EEE0"/><circle cx="357" cy="612" r="4" fill="#F5EEE0"/>
+   <path d="M280 456V612" stroke="#EAF3DE" stroke-width="1.5" stroke-dasharray="3 8" opacity=".82"/>
+  </g>
+</g>
+</svg>
