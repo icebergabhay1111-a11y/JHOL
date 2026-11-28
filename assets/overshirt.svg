@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="650" viewBox="0 0 610 650" fill="none">
+<defs>
+ <linearGradient id="cloth" x1="110" y1="112" x2="466" y2="544" gradientUnits="userSpaceOnUse"><stop stop-color="#56665A"/><stop offset=".42" stop-color="#3D5145"/><stop offset="1" stop-color="#293E35"/></linearGradient>
+ <linearGradient id="sleeve" x1="80" y1="120" x2="230" y2="510" gradientUnits="userSpaceOnUse"><stop stop-color="#687767"/><stop offset=".7" stop-color="#425248"/><stop offset="1" stop-color="#344a3e"/></linearGradient>
+ <linearGradient id="sleeveR" x1="444" y1="148" x2="563" y2="485" gradientUnits="userSpaceOnUse"><stop stop-color="#667567"/><stop offset=".6" stop-color="#425548"/><stop offset="1" stop-color="#304238"/></linearGradient>
+ <linearGradient id="placket" x1="295" y1="140" x2="318" y2="556" gradientUnits="userSpaceOnUse"><stop stop-color="#8a9380"/><stop offset="1" stop-color="#455a4c"/></linearGradient>
+ <filter id="shadow" x="0" y="0" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+ <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#cbd0bd" opacity=".12" stroke-width=".7"/></pattern>
+</defs>
+<!-- Original garment illustration, intentionally editorial and stylized -->
+<ellipse cx="308" cy="583" rx="180" ry="19" fill="#514937" opacity=".21" filter="url(#shadow)"/>
+<path d="M195 139 152 155 97 222 54 418 144 446 208 277Z" fill="url(#sleeve)" stroke="#263a31" stroke-width="2"/>
+<path d="M414 139 457 156 510 224 558 416 470 447 405 268Z" fill="url(#sleeveR)" stroke="#263a31" stroke-width="2"/>
+<path d="M61 415 144 437 133 477 49 457Z" fill="#2f4338" stroke="#26392f" stroke-width="2"/>
+<path d="M474 437 550 416 562 457 483 476Z" fill="#2f4338" stroke="#26392f" stroke-width="2"/>
+<path d="M152 157 244 121 306 150 370 121 459 158 438 309 450 566 164 566 177 311Z" fill="url(#cloth)" stroke="#24392e" stroke-width="3"/>
+<path d="M152 157 244 121 306 150 370 121 459 158 438 309 450 566 164 566 177 311Z" fill="url(#weave)"/>
+<path d="M306 150 306 566" stroke="#263b30" stroke-width="11"/>
+<path d="M303 150 318 561" stroke="url(#placket)" stroke-width="14"/>
+<path d="M317 159 329 559" stroke="#263e32" stroke-width="1.5" opacity=".7"/>
+<path d="M166 558Q306 570 448 558" stroke="#a4ad99" stroke-width="2" opacity=".65"/>
+<!-- Collar and opening -->
+<path d="M244 121 306 150 271 228 220 151Z" fill="#87907c" stroke="#31483a" stroke-width="2.5"/>
+<path d="M370 121 306 150 343 229 394 151Z" fill="#748570" stroke="#31483a" stroke-width="2.5"/>
+<path d="M272 171 306 150 343 171 314 214 299 214Z" fill="#1c3329" opacity=".75"/>
+<path d="M220 151 271 228" stroke="#c2c6ab" stroke-width="2" opacity=".5"/>
+<path d="M394 151 343 229" stroke="#b5c4ab" stroke-width="2" opacity=".55"/>
+<!-- shoulder seams -->
+<path d="M171 166 234 145M444 167 382 145" stroke="#aebba6" stroke-width="1.5" opacity=".7"/>
+<path d="M178 311 164 560M437 310 450 560" stroke="#90a68f" stroke-width="1.5" opacity=".55"/>
+<path d="M145 432 93 413M475 430 528 414" stroke="#c5cbb2" stroke-width="1.5" opacity=".52"/>
+<!-- pocket flaps -->
+<path d="M194 276 279 277 277 307 196 309Z" fill="#63755f" stroke="#283f32" stroke-width="2"/>
+<path d="M337 277 421 276 421 309 337 307Z" fill="#5a705b" stroke="#283f32" stroke-width="2"/>
+<path d="M201 309 273 308 270 375 207 379Z" fill="#415748" stroke="#293f33" stroke-width="2"/>
+<path d="M343 308 416 309 409 377 345 376Z" fill="#3b5143" stroke="#293f33" stroke-width="2"/>
+<path d="M208 319 266 316M348 318 406 320" stroke="#b2c0a5" opacity=".35"/>
+<path d="M220 313 234 329M394 313 381 329" stroke="#b2bea8" opacity=".38"/>
+<circle cx="245" cy="294" r="3.2" fill="#b7b49a"/><circle cx="368" cy="294" r="3.2" fill="#b7b49a"/>
+<!-- buttons -->
+<g fill="#c4bca5" stroke="#354a3c" stroke-width="2"><circle cx="311" cy="253" r="5.7"/><circle cx="312" cy="315" r="5.7"/><circle cx="314" cy="379" r="5.7"/><circle cx="315" cy="443" r="5.7"/><circle cx="316" cy="504" r="5.7"/></g>
+<!-- subtle tension and wear lines -->
+<path d="M177 322 188 354M436 320 427 354M196 468 230 477M382 478 419 468M169 551 220 549M395 549 447 552" stroke="#adb7a2" stroke-width="1" opacity=".3"/>
+<path d="M104 231 133 245M492 233 470 249" stroke="#d0d0bb" stroke-width="1.5" opacity=".3"/>
+</svg>
