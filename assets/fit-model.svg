@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="680" viewBox="0 0 560 680" fill="none" role="img" aria-labelledby="modelTitle modelDesc">
+<title id="modelTitle">Illustrated fashion model wearing a field jacket</title>
+<desc id="modelDesc">Full-length original menswear editorial figure, a stylized model in an olive field jacket, charcoal trousers and shoes.</desc>
+<defs>
+  <linearGradient id="skin" x1="206" y1="124" x2="329" y2="370" gradientUnits="userSpaceOnUse"><stop stop-color="#D4A27C"/><stop offset=".48" stop-color="#BB8162"/><stop offset="1" stop-color="#96624B"/></linearGradient>
+  <linearGradient id="trouser" x1="202" y1="375" x2="345" y2="637" gradientUnits="userSpaceOnUse"><stop stop-color="#383B39"/><stop offset=".6" stop-color="#232A28"/><stop offset="1" stop-color="#131C1B"/></linearGradient>
+  <linearGradient id="jacket" x1="182" y1="205" x2="363" y2="431" gradientUnits="userSpaceOnUse"><stop stop-color="#6B7659"/><stop offset=".5" stop-color="#495D4B"/><stop offset="1" stop-color="#263E38"/></linearGradient>
+  <linearGradient id="sleeve" x1="168" y1="210" x2="389" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#71806B"/><stop offset=".55" stop-color="#45594B"/><stop offset="1" stop-color="#304239"/></linearGradient>
+  <linearGradient id="knit" x1="197" y1="212" x2="346" y2="402" gradientUnits="userSpaceOnUse"><stop stop-color="#384F5A"/><stop offset="1" stop-color="#1C303A"/></linearGradient>
+  <linearGradient id="tee" x1="178" y1="216" x2="352" y2="399" gradientUnits="userSpaceOnUse"><stop stop-color="#EEE6D8"/><stop offset="1" stop-color="#BAAA93"/></linearGradient>
+  <linearGradient id="hair" x1="208" y1="67" x2="340" y2="152" gradientUnits="userSpaceOnUse"><stop stop-color="#332D2A"/><stop offset="1" stop-color="#161C1B"/></linearGradient>
+  <filter id="modelShade" x="-.4" y="-.3" width="1.8" height="1.7"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<!-- original vector figure; independent from AI-generated photography -->
+<ellipse cx="281" cy="643" rx="118" ry="11" fill="#342C23" opacity=".17" filter="url(#modelShade)"/>
+<!-- torso, exposed neck and limbs under garments -->
+<path d="M246 173L248 206Q277 234 310 205L308 166Z" fill="url(#skin)"/>
+<path d="M253 182Q278 194 304 181L309 200Q282 216 248 199Z" fill="#9B654D" opacity=".44"/>
+<!-- legs and trousers -->
+<path d="M216 396Q207 434 212 476L208 603Q220 612 247 606L271 477L282 453L293 481L311 610Q335 614 348 602L344 481Q350 426 340 395Z" fill="url(#trouser)"/>
+<path d="M281 424L276 487" stroke="#5A6059" stroke-width="2" opacity=".65"/>
+<path d="M218 484Q236 496 257 493M311 505Q331 511 344 504" stroke="#727971" opacity=".19" stroke-width="2"/>
+<path d="M232 410Q230 467 216 586M326 412Q319 482 329 583" stroke="#7A7B70" opacity=".17" stroke-width="4"/>
+<!-- shoes -->
+<path d="M212 599Q224 594 248 602L251 628Q246 639 226 639L175 636Q164 634 170 625Q183 619 209 609Z" fill="#202722"/>
+<path d="M312 602Q330 596 346 604L352 625Q361 633 346 638L304 639Q287 633 294 624L308 609Z" fill="#202722"/>
+<path d="M175 633Q204 636 250 633M296 636Q325 638 352 633" stroke="#C8C5B5" stroke-width="2" opacity=".8"/>
+<path d="M222 608L240 610M220 616L240 618M310 612L332 615" stroke="#898F88" opacity=".7" stroke-width="2"/>
+<!-- hands underneath all outfits -->
+<path d="M180 371Q173 386 177 407Q186 416 192 403L200 379Z" fill="url(#skin)"/>
+<path d="M371 368Q383 393 379 409Q375 418 366 406L357 380Z" fill="url(#skin)"/>
+<path d="M183 396L187 404M376 398L372 408" stroke="#7B493C" opacity=".5" stroke-width="1.5"/>
+<!-- underlying cream shirt -->
+<path d="M224 208Q239 195 255 196L279 213L303 196Q319 198 341 211L336 394Q277 411 220 394Z" fill="#F0EADB"/>
+<path d="M262 201Q279 218 296 201" stroke="#D6CEBA" stroke-width="3"/>
+<!-- outfit: original field jacket -->
+<g class="fashion-look look-jacket">
+ <path d="M223 210Q204 212 194 236Q182 277 163 365L186 383Q205 332 223 307L226 411Q281 429 346 407L345 304Q363 337 367 382L390 366Q386 280 363 236Q352 219 333 210L302 198L279 215L250 198Z" fill="url(#jacket)" stroke="#243E34" stroke-width="2"/>
+ <path d="M219 216L198 243L175 354L187 364L216 304L230 233Z" fill="url(#sleeve)"/>
+ <path d="M335 216L358 246L382 357L368 367L341 306L327 232Z" fill="url(#sleeve)"/>
+ <path d="M249 197L279 220L265 247L237 219Z" fill="#899181" stroke="#3F594B" stroke-width="2"/>
+ <path d="M308 197L279 220L294 248L322 219Z" fill="#7D8876" stroke="#344B3D" stroke-width="2"/>
+ <path d="M276 221L276 413" stroke="#1C332A" stroke-width="3"/>
+ <path d="M286 221L284 414" stroke="#8D9986" stroke-width="2"/>
+ <g fill="#D1C59C"><circle cx="282" cy="253" r="2.3"/><circle cx="282" cy="288" r="2.3"/><circle cx="282" cy="322" r="2.3"/><circle cx="282" cy="359" r="2.3"/><circle cx="282" cy="392" r="2.3"/></g>
+ <path d="M225 295L257 299L255 337L223 335ZM305 300L338 295L339 335L308 337Z" stroke="#899782" stroke-width="2" fill="#51644F" opacity=".85"/>
+ <path d="M225 295L257 299M306 299L338 296M188 371L201 346M367 369L356 345M225 401Q281 413 343 400" stroke="#99A28B" stroke-width="2" opacity=".6"/>
+ <path d="M233 237L219 290M335 237L345 298" stroke="#D5DEC3" opacity=".17" stroke-width="6"/>
+ <path d="M165 364L190 376M364 375L390 364" stroke="#1B3832" stroke-width="6"/>
+</g>
+<!-- outfit: studio knit -->
+<g class="fashion-look look-knit">
+ <path d="M222 207Q204 210 192 237Q178 290 162 370L186 379L219 302L219 404Q279 425 344 404L341 302L373 380L395 370Q382 292 364 240Q350 213 331 208L306 200Q275 233 249 200Z" fill="url(#knit)" stroke="#1B3136" stroke-width="2.5"/>
+ <path d="M247 201Q277 239 308 201L314 213Q279 244 240 214Z" fill="#142A33"/>
+ <path d="M220 394Q278 410 343 394" stroke="#A5B5AE" stroke-width="9" opacity=".28"/>
+ <path d="M169 364L190 371M366 371L388 364" stroke="#9BAAB1" stroke-width="12" opacity=".22"/>
+ <g stroke="#DDE6E0" opacity=".07" stroke-width="1.1"><path d="M231 246V393M240 240V398M250 238V405M260 236V407M270 238V405M281 236V408M291 240V408M301 238V405M313 242V400M325 250V392"/></g>
+ <path d="M220 285Q280 298 342 282" stroke="#A9B9BC" stroke-width="2" opacity=".24"/>
+</g>
+<!-- outfit: minimal natural cotton tee -->
+<g class="fashion-look look-tee">
+ <path d="M248 203Q278 227 307 203L327 204Q341 210 357 224L369 289L340 301L329 271L337 398Q277 416 221 399L226 271L214 301L186 290L198 230Q209 212 228 206Z" fill="url(#tee)" stroke="#AC9D88" stroke-width="2.2"/>
+ <path d="M246 205Q275 233 309 205" stroke="#BAA990" stroke-width="11"/>
+ <path d="M217 294L188 285M339 294L367 284" stroke="#C4B59F" stroke-width="5"/>
+ <path d="M225 385Q282 405 333 385" stroke="#A59783" opacity=".55" stroke-width="2"/>
+ <path d="M238 257Q276 268 313 253" stroke="#FFF9EA" opacity=".35" stroke-width="4"/>
+ <!-- visible arms for short sleeves -->
+ <path d="M188 293Q175 327 173 372L192 377L216 299Z" fill="url(#skin)"/>
+ <path d="M367 290Q385 335 385 373L364 377L339 300Z" fill="url(#skin)"/>
+</g>
+<!-- face, hair and facial detailing -->
+<path d="M214 108Q210 82 227 63Q249 42 281 46Q315 47 330 73Q342 98 336 122L329 145Q327 164 315 177Q296 195 278 194Q245 189 232 172Q219 162 218 146L213 132Q203 135 204 122Q203 110 214 108Z" fill="url(#skin)" stroke="#986C53" stroke-width="1.7"/>
+<path d="M210 109Q203 80 220 60Q244 35 281 41Q321 39 339 70Q350 91 333 119Q323 113 323 100Q315 87 311 83Q302 96 277 93Q253 93 232 82Q223 97 223 112Z" fill="url(#hair)"/>
+<path d="M225 76Q241 59 261 64Q291 73 313 62Q291 44 262 49Q233 49 225 76" fill="#65605A" opacity=".29"/>
+<path d="M246 124Q256 120 267 125M287 125Q302 119 313 125" stroke="#4A352F" stroke-width="3" stroke-linecap="round"/>
+<path d="M258 134L262 134M293 134L299 133" stroke="#332F2E" stroke-width="3" stroke-linecap="round"/>
+<path d="M279 135L274 153Q280 156 286 153" stroke="#976249" stroke-width="2" stroke-linecap="round"/>
+<path d="M262 167Q282 175 298 165" stroke="#7F473B" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M240 141Q237 164 257 178" stroke="#E8BA94" stroke-width="3" opacity=".43"/>
+<path d="M224 132L220 150M329 131L327 148" stroke="#9D6C54" stroke-width="2.4"/>
+<!-- tiny highlight on face -->
+<path d="M312 95Q326 118 314 148" stroke="#EDC29A" opacity=".19" stroke-width="7" stroke-linecap="round"/>
+</svg>
