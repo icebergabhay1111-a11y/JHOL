@@ -1,53 +1,46 @@
-# ThreadIQ — The Fit Edit (v3.0)
+# ThreadIQ — The Fit Edit / Motion Studio v4.0
 
-A polished, offline-capable research prototype for JHOL's fit intelligence concept.
+A responsive editorial fashion technology prototype for **JHOL**, with a new interactive menswear motion illustration, clothes switching, scanning visuals, a visual washing experiment and the original fit/AI-camera modules.
 
-## Quick start
+## Run locally
 
-1. Extract the complete ZIP (including `assets/`).
-2. Open `index.html` for Fit Studio, garment library, wash simulations and reports.
-3. Camera Scan requires localhost or HTTPS. In the extracted folder, run:
-   `python -m http.server 8000`
-   and open `http://localhost:8000` in Chrome.
-4. Camera Scan requires internet to load MediaPipe Tasks Vision and model files, and explicit camera permission. Pose estimation runs in-browser after model load.
+```bash
+python -m http.server 8000
+```
 
-## Design
+From this folder, open <http://localhost:8000>. The dashboard and interactive motion demo also work by opening `index.html` directly. The **Camera Scan** needs a secure origin (`https://` or `localhost`), camera permission and internet access to load the MediaPipe model. Real-device validation remains outstanding.
 
-Original bespoke editorial fashion interface, visually inspired by the "Virtual Fitting" / fashion ecommerce category on MotionSites Studio. No MotionSites source code or protected visual assets have been copied. Original overshirt artwork drawn as a bundled SVG. Interface uses DM Sans, Manrope, Playfair Display via Google Fonts (system font fallbacks work offline). No user photos or remote photography is required.
+## New in v4
 
-## Features retained from v2
+- A **fashion model motion stage**, hand-drawn as original SVG (not AI-generated photography or copied website templates).
+- **Three distinct illustrated outfits**: field jacket, studio knit and everyday tee. Switch using numbered swatches. They also auto-cycle approximately every 6.5 seconds while the page is in view.
+- Subtle **pose motion, simulated scanning sweep, measurement callouts, look transitions** and pointer parallax on supported devices.
+- **Pause motion** control; automatic animation is disabled when the operating system requests reduced motion. Animations stop progressing when the tab or overview page is hidden.
+- An interactive, clearly labelled **illustrative washing experiment** with a slider that changes the garment diagram from 0 to -3.5% width and 0 to -2.2% length. **These are made-up example values for visualization, not an experimentally validated shrinkage model.**
+- Scroll reveal for the new section and an accessible mobile layout.
 
-- Live camera preview and pose/segmentation inference
-- Guided front and side outline captures (experimental, clothing boundaries only)
-- Measurement-entry fit scoring with adjustable fit preference
-- Wash scenario comparisons and garment data editor
-- Private on-device, opt-in report history and JSON export
-- Print-to-PDF report
+## What stays working from v3
 
-## Limitations and privacy
-
-The camera output estimates an *outer clothing silhouette*, not actual measurements underneath opaque or loose clothes. The shrinkage model and catalog measurements are illustrative. Results are not scientifically validated and should not be treated as a guarantee of garment fit. The prototype does not upload camera frames or require an account. Mediapipe model scripts download externally when Camera Scan starts. Reports are stored locally only with opt-in.
+- Manual measurements and fit comparison across garment sizes.
+- Experimental two-view **outer clothing silhouette** estimation from camera frames, using MediaPipe. **Not body measurement.**
+- Editable garment database, washing-condition simulations, reports and opt-in device-local history.
+- Camera runs locally with no camera-frame saving/upload from the app; scripts/models are downloaded from third parties when scanning starts.
 
 ## Tests
 
-Run `node tests.js`, `node scan-tests.js`, and `python smoke_camera.py` (uses mocked camera and inference and is not real-device validation).
-
-## Publish on GitHub
-
-1. Create a repository on GitHub, for example `threadiq` (choose Public or Private deliberately; public source can be viewed and copied by anyone).
-2. On the repository page select **Add file → Upload files** and drag the **contents** of this folder into the upload area. Make sure `index.html` is at the repository root and `assets/overshirt.svg` stays in `assets/`. Commit the files.
-3. To host it on GitHub Pages, go to **Settings → Pages → Build and deployment**, select **Deploy from a branch**, choose `main` and `/(root)`, and save. GitHub Pages will provide an HTTPS address once deployed. Pages availability and visibility depend on repository and plan settings.
-4. Open the GitHub Pages URL on a phone. Give camera permission if your device/browser supports it.
-
-Alternatively, with Git installed and an empty GitHub repository already created:
-
 ```bash
-git init
-git add .
-git commit -m "Initial ThreadIQ prototype"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/threadiq.git
-git push -u origin main
+node tests.js
+node scan-tests.js
+node motion-tests.js
+python validate-motion.py
 ```
 
-Run these commands from inside this project folder. Replace `YOUR-USERNAME` with your own GitHub username. Never paste personal access tokens into shared chats or source files.
+`python smoke_camera.py` tests the scanner only with *mocked* camera/inference; actual camera/device accuracy testing is still needed. Browser visual tests were restricted by the local test environment; do not interpret source checks as cross-device visual validation.
+
+## GitHub & Pages
+
+The latest code is in `icebergabhay1111-a11y/JHOL`. To host the application publicly, go to **Settings → Pages → Build and deployment**, select **Deploy from a branch**, choose `main` and `/(root)`, then save. On a compatible plan/configuration, the intended Pages URL is <https://icebergabhay1111-a11y.github.io/JHOL/>. This URL is not active until deployment finishes.
+
+## Notes
+
+This is a research/demo prototype, not production-grade clothing measurement. Fit score is a heuristic, not a probability. Catalog and shrinkage data are illustrative. Neither Motion Studio nor Camera Lab should be used to make claims about a person's body or precise clothing fit. SVG art was drawn specifically for ThreadIQ; no MotionSites template or protected photography is copied.
