@@ -1,0 +1,70 @@
+/* THREADIQ / ATELIER EDITION v5
+   Original layered editorial design and single-coordinate fashion rig.
+   Intentional motion, with reduced-motion support. */
+:root{--v5-oat:#f5f2ea;--v5-forest:#22372e;--v5-earth:#b66b4b;--v5-ash:#768176;--v5-linen:#e1d5c4}
+body{background:linear-gradient(90deg,#f5f2eb,#f5f2eb);}
+.sidebar{box-shadow:0 1px 0 #eee8dc;padding-top:2px}
+.brandMark{font-size:52px}.navCta{background:#243b31;box-shadow:2px 3px 0 #e0d9cc}
+.topbar{color:#858779}.topbarLeft{color:#9a654d}
+.overviewHero{min-height:645px;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:5%;padding:55px 0 36px}
+.heroCopy{position:relative;align-self:center;padding-bottom:32px}
+.heroCopy:before{content:"THREADIQ STUDIO / 05";position:absolute;top:-45px;left:0;font-size:9px;letter-spacing:.17em;font-weight:800;color:#9b9d91}
+.hero h1{font-size:clamp(42px,4.2vw,67px);line-height:1.12;letter-spacing:-.056em;max-width:670px}
+.heroCopy>p{max-width:480px;color:#58615a;font-size:15px;line-height:1.9}
+.btn{position:relative;border-radius:2px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d9d5ca}
+.btn.secondary:hover{box-shadow:0 7px 0 #e0ddd4}
+.heroNotes{gap:20px}
+/* Real editorial stage: the entire rig scales together as one single viewBox. */
+.motionStage{min-height:595px;background:#c9bda9!important;position:relative;border-radius:3px;box-shadow:0 1px 0 #d7c9b4,inset 0 0 0 1px #eadfcf}
+.motionStage:before{background:radial-gradient(ellipse at 48% 40%,#e7dbc5 0%,#c8b9a3 46%,#aa9b82 100%)!important}
+.motionStage:after{inset:6% 6%;width:88%;height:88%;border-color:#f1e9d7a8}
+.editorialCircle{width:90%;top:6%;left:5%;border-color:#eee1c7;box-shadow:0 0 0 30px #f4eddf1e,0 0 0 68px #f7edda20}
+.editorialTexture{background:repeating-linear-gradient(0deg,#fff0 0 4px,#fff3 5px 6px);opacity:.29}
+.stageVertical{left:4.5%;font-size:8px;color:#5b584b}
+.modelFigure{height:calc(100% - 13px)!important;width:auto!important;aspect-ratio:560 / 680;left:43%!important;top:0!important;transform:translateX(-50%) translate3d(var(--stage-x),var(--stage-y),0);filter:drop-shadow(7px 22px 17px #3e322b30);transform-origin:50% 90%;z-index:2}
+.modelFigure>svg{display:block;width:100%;height:100%;overflow:hidden;transform-origin:50% 95%;animation:modelBreathe 7.3s ease-in-out infinite}
+/* A garment swaps opacity only; hips, knees, and shoes are never transformed independently. */
+.fashion-look{opacity:0;transform:translateZ(0);transition:opacity .48s cubic-bezier(.15,.65,.25,1)}
+.motionStage[data-look="jacket"] .look-jacket,.motionStage[data-look="knit"] .look-knit,.motionStage[data-look="tee"] .look-tee{opacity:1}
+.v5-guide{opacity:0;transition:opacity .3s ease;pointer-events:none;filter:drop-shadow(0 1px 3px #29382b80)}
+.motionStage[data-focus="waist"] .v5-guide-waist,.motionStage[data-focus="hip"] .v5-guide-hip,.motionStage[data-focus="leg"] .v5-guide-leg{opacity:1}
+.scanVisual{inset:11% 19% 13%;opacity:.43;mix-blend-mode:screen;z-index:3;pointer-events:none}
+.scanMarker,.scanCross,.scanMeasure{display:none}
+.scanLine{width:90%;left:5%;height:1px;opacity:.58;box-shadow:0 0 13px 2px #eefce272}
+.motionStage .artTop,.motionStage .artBottom{z-index:5;letter-spacing:.17em;font-size:8px}
+.motionStage .artTop span,.motionStage .artBottom span{color:#394a3b}
+.motionToggle{top:58px;right:15px;z-index:7;box-shadow:0 5px 13px #5a4b3b1c;border-color:#e9e0c9}
+.styleCard{right:15px;bottom:116px;z-index:6;width:160px;padding:16px 14px;background:#faf8f1f2;border:1px solid #f4f1e8;box-shadow:0 17px 40px #59483125}
+.styleCard strong{font-size:18px;letter-spacing:-.04em;line-height:1.23}
+.styleCard .lookIndex{font-size:8px}.lookFabric{font-size:10px}
+.lookControls{left:15px;bottom:52px;right:15px;justify-content:flex-start;z-index:7}
+.lookBtn{border-radius:3px;background:#ece8dcc9;border-color:#f7f4e7a8;min-height:39px;padding:8px 12px;letter-spacing:.08em}
+.lookBtn.current{background:#fffaf1;box-shadow:0 0 0 1px #dfd6c7 inset}
+.lookBtn:focus-visible,.v5-focus-btn:focus-visible{outline:3px solid #f4de87;outline-offset:2px}
+/* Motion is intentionally subtle. No isolated legs, knees or garment-hanging shifts. */
+@keyframes modelBreathe{0%,100%{transform:translateY(0) rotate(-.2deg)}50%{transform:translateY(-3px) rotate(.18deg)}}
+/* Figure-focused alignment controls */
+.v5-fit-focus{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 22px;align-items:center;margin:3px 0 43px;border:1px solid #d9dfd2;background:#fbfaf5;padding:20px 24px;box-shadow:2px 3px 0 #e6e4da}
+.v5-focus-heading{display:flex;gap:16px;align-items:center;min-width:0}.v5-index{font-size:9px;font-weight:900;letter-spacing:.1em;color:#aa755a;white-space:nowrap;border-right:1px solid #ddd8ce;padding-right:17px}
+.v5-focus-heading strong{font:500 21px/1.2 var(--display);letter-spacing:-.035em;display:block;color:#24382e}
+.v5-focus-heading small{display:block;font-size:10px;color:#7c8478;margin-top:5px;line-height:1.4}
+.v5-focus-actions{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.v5-focus-btn{font-size:10px;letter-spacing:.07em;border:1px solid #d7dbcf;color:#657366;background:#f7f7f0;padding:9px 12px;border-radius:2px;transition:background .18s,transform .18s}.v5-focus-btn span{font-weight:800;letter-spacing:0;margin-left:4px}.v5-focus-btn:hover{transform:translateY(-2px)}.v5-focus-btn.active{background:#2a4538;border-color:#2a4538;color:#faf9f2}
+.v5-focus-copy{grid-column:1/-1;padding-top:12px;margin:0;border-top:1px solid #e8e9df;color:#6a786c;font-size:11px;line-height:1.5}
+.overviewStrap{margin-top:25px}
+.washIllustration{border-radius:3px;background:#e5e4d8}
+.washStory h2{letter-spacing:-.06em}
+/* Additional polish across internal product pages without changing input behavior. */
+.innerHero{background:linear-gradient(110deg,#f5f2eb 60%,#e9e8e0 160%)}
+.card{border-color:#dcdfd5;box-shadow:0 1px 0 #ecefe5}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid #789184;outline-offset:1px}
+@media(max-width:1120px){.overviewHero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3%}.motionStage{min-height:560px}.v5-fit-focus{grid-template-columns:1fr}.v5-focus-actions{justify-content:flex-start}}
+@media(max-width:980px){.overviewHero{padding:40px 0 30px}.motionStage{min-height:500px}.modelFigure{left:45%!important}.hero h1{font-size:clamp(37px,4.9vw,58px)}.styleCard{right:10px;width:142px;padding:12px}}
+@media(max-width:730px){.overviewHero{grid-template-columns:1fr;gap:26px;padding-top:56px}.heroCopy{padding-bottom:0}.hero h1{font-size:clamp(43px,8.5vw,62px)}.motionStage{min-height:545px;max-width:550px;width:100%;margin:0 auto}.modelFigure{left:47%!important}.v5-fit-focus{margin:5px 0 32px;gap:17px;padding:16px}.v5-focus-heading{gap:9px}.v5-focus-heading strong{font-size:19px}}
+@media(max-width:500px){.hero h1{font-size:clamp(39px,10vw,49px)}.motionStage{min-height:510px}.modelFigure{left:45%!important;height:calc(100% - 20px)!important}.stageVertical{display:none}.styleCard{width:131px;right:10px;bottom:98px;padding:10px 11px}.styleCard strong{font-size:15px}.styleCard .lookFabric{font-size:9px}.lookControls{bottom:44px;left:9px;right:9px}.lookBtn{padding:6px 9px;min-height:34px}.motionToggle{top:48px}.v5-focus-heading{flex-wrap:wrap;gap:7px}.v5-index{border:none;padding-right:0}.v5-focus-heading strong{font-size:18px}.v5-focus-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.v5-focus-btn{padding:8px 4px;font-size:9px}.v5-focus-btn span{margin-left:1px}.v5-focus-copy{font-size:10px}}
+@media(max-width:380px){.motionStage{min-height:475px}.modelFigure{left:45%!important}.styleCard{width:115px;bottom:91px}.lookBtn{padding:5px 7px}.v5-focus-btn span{display:block}}
+@media(prefers-reduced-motion:reduce){.modelFigure>svg{animation:none!important}.v5-guide{transition:none!important}.btn,.v5-focus-btn{transition:none!important}}
+@media print{.v5-fit-focus{display:none!important}}
+/* Keep informational sections present in the accessibility tree and full-page previews.
+   Reserve motion for the figure, selection controls and hover microinteractions. */
+.motionEnabled .scrollReveal,.motionEnabled .scrollReveal:not(.isVisible){opacity:1!important;transform:none!important;transition:none!important}
