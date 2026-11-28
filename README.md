@@ -1,46 +1,67 @@
-# ThreadIQ — The Fit Edit / Motion Studio v4.0
+# ThreadIQ Atelier v5 — The Fit Edit
 
-A responsive editorial fashion technology prototype for **JHOL**, with a new interactive menswear motion illustration, clothes switching, scanning visuals, a visual washing experiment and the original fit/AI-camera modules.
+An original, responsive and interactive fashion-tech research prototype developed for **JHOL**.
+
+**v5 focuses on fixing the waist / hip / leg alignment** of the editorial model and polishing the site without changing the underlying Fit Studio, camera-preview research code or reports.
 
 ## Run locally
+
+The application is a static site. Keep all files together. No build step or API key is required.
 
 ```bash
 python -m http.server 8000
 ```
 
-From this folder, open <http://localhost:8000>. The dashboard and interactive motion demo also work by opening `index.html` directly. The **Camera Scan** needs a secure origin (`https://` or `localhost`), camera permission and internet access to load the MediaPipe model. Real-device validation remains outstanding.
+Open **http://localhost:8000** on the same computer. On Windows, `py -m http.server 8000` is an alternative. A local server is recommended for camera access; some browsers restrict camera access on `file://` URLs.
 
-## New in v4
+## Deploy to Netlify
 
-- A **fashion model motion stage**, hand-drawn as original SVG (not AI-generated photography or copied website templates).
-- **Three distinct illustrated outfits**: field jacket, studio knit and everyday tee. Switch using numbered swatches. They also auto-cycle approximately every 6.5 seconds while the page is in view.
-- Subtle **pose motion, simulated scanning sweep, measurement callouts, look transitions** and pointer parallax on supported devices.
-- **Pause motion** control; automatic animation is disabled when the operating system requests reduced motion. Animations stop progressing when the tab or overview page is hidden.
-- An interactive, clearly labelled **illustrative washing experiment** with a slider that changes the garment diagram from 0 to -3.5% width and 0 to -2.2% length. **These are made-up example values for visualization, not an experimentally validated shrinkage model.**
-- Scroll reveal for the new section and an accessible mobile layout.
+1. Download the project ZIP, then **extract** it.
+2. Open [Netlify Drop](https://app.netlify.com/drop).
+3. Drag and drop the **extracted website folder** containing `index.html`, `v5.css`, `v5.js` and `assets/`.
+4. Netlify will provide an HTTPS URL. The site will be publicly accessible unless you configure access restrictions.
 
-## What stays working from v3
+You can also connect a private GitHub repository and deploy the root directory (`.`) on branch `main`, leaving the build command blank. Private repository != private deployed website.
 
-- Manual measurements and fit comparison across garment sizes.
-- Experimental two-view **outer clothing silhouette** estimation from camera frames, using MediaPipe. **Not body measurement.**
-- Editable garment database, washing-condition simulations, reports and opt-in device-local history.
-- Camera runs locally with no camera-frame saving/upload from the app; scripts/models are downloaded from third parties when scanning starts.
+## What's new in v5
 
-## Tests
+- **New SVG model rig**: torso, pelvis, two legs, shoes, hands and head are organized into named layers. Shared reference coordinates ensure visually consistent waist, hip, leg and floor alignment.
+- **Three outfits, one pose**: olive jacket, midnight knit and cotton T-shirt crossfade *without transforming the lower body*.
+- **Interactive fit focus**: waist, hip and inseam guides are drawn in the *same vector coordinate system* as the model instead of separate HTML overlays. Their focus controls also work with a keyboard.
+- **Responsive editorial styling**: improved spacing, model positioning, controls, contrast and motion accessibility.
+- **Preserved functionality**: fit recommendations, example wash simulations, garment editing, reports, and an experimental browser camera scan.
+
+The illustration is **not a body scan or virtual try-on** and does not represent a real person's measurements. The guides demonstrate layer registration, not detected anatomical landmarks.
+
+## Privacy, validity and scope
+
+- The camera needs explicit permission and downloads MediaPipe model assets from an external source when started. It estimates the **outside of clothing**, not body dimensions beneath fabric. It was **not validated on a physical camera** by this project build.
+- The default garment sizes and shrinkage percentages are illustrative research data, not guaranteed fitting predictions.
+- Report storage is optional and local to the device/browser. Camera frames are not uploaded by this prototype's code.
+- Model illustration and UI were created as original assets. This code does **not** include proprietary GetLayers or MotionSites templates/assets or require their services.
+
+## Project files
+
+- `index.html`: site and embedded SVG model for interactive layer control
+- `assets/fit-model-rig.svg`: standalone editable master illustration; anchor landmarks documented in comments and `data-*` attributes
+- `style.css`, `motion.css`, `v5.css`: interface and motion styling
+- `app.js`, `engine.js`: garment data, fit calculations, report features
+- `camera.js`, `scan-math.js`: experimental scanning workflow
+- `motion.js`, `v5.js`: outfit choreography, wash effect and fit-focus controls
+- `tests.js`, `scan-tests.js`, `motion-tests.js`, `validate-v5.py`: regression and simulated browser tests
+
+## Test commands
 
 ```bash
 node tests.js
 node scan-tests.js
 node motion-tests.js
-python validate-motion.py
+python validate-v5.py
 ```
 
-`python smoke_camera.py` tests the scanner only with *mocked* camera/inference; actual camera/device accuracy testing is still needed. Browser visual tests were restricted by the local test environment; do not interpret source checks as cross-device visual validation.
+`validate-v5.py` uses Playwright and Chromium, so these tests need those optional tools installed. Normal use of the website does not.
 
-## GitHub & Pages
+This is a product-design and research demonstration, not a clinically/retail-validated sizing system.
+## GitHub version
 
-The latest code is in `icebergabhay1111-a11y/JHOL`. To host the application publicly, go to **Settings → Pages → Build and deployment**, select **Deploy from a branch**, choose `main` and `/(root)`, then save. On a compatible plan/configuration, the intended Pages URL is <https://icebergabhay1111-a11y.github.io/JHOL/>. This URL is not active until deployment finishes.
-
-## Notes
-
-This is a research/demo prototype, not production-grade clothing measurement. Fit score is a heuristic, not a probability. Catalog and shrinkage data are illustrative. Neither Motion Studio nor Camera Lab should be used to make claims about a person's body or precise clothing fit. SVG art was drawn specifically for ThreadIQ; no MotionSites template or protected photography is copied.
+The GitHub-hosted version also retains the earlier `motion-plus.css` / `motion-plus.js` decorative scroll effects. These are optional enhancements, separate from v5's geometry and fit-focus features.
