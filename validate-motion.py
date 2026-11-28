@@ -11,6 +11,6 @@ for f in html.select('script[src],link[rel="stylesheet"][href],img[src]'):
         assert (root/name).is_file(),f'Missing {name}'
 for name in ['.motionStage','svg .look-jacket','svg .look-knit','svg .look-tee','#washMotionRange','.washIllustration','#motionToggle','.lookBtn','#washGarmentTransform','#camVideo','#runFit']:
     assert html.select(name),f'Missing {name}'
-for f in ['motion.js','motion.css','assets/fit-model.svg','assets/wash-shirt.svg']:
+for f in ['motion.js','motion.css','motion-plus.js','motion-plus.css','assets/fit-model.svg','assets/wash-shirt.svg']:
     assert (root/f).stat().st_size>100
 print('Passed HTML DOM integrity and asset-path validation')
