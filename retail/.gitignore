@@ -1,0 +1,11 @@
+node_modules/
+netlify-dist/
+.netlify/
+.env
+.env.*
+*.pem
+*.key
+*.zip
+__pycache__/
+threadiq-backup-*/
+threadiq-hosting/

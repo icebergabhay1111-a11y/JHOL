@@ -1,0 +1,27 @@
+# Round 2 demonstration scripts
+
+## 90-second product demonstration
+
+**0:00–0:15 · Welcome.** “ThreadIQ helps a shopper choose a first T-shirt size to try. We start with the dimensions of a tee they already like. I’ll open the retail kiosk and review what the browser keeps before starting.”
+
+**0:15–0:33 · Identify the cut.** “This printed code is a Team JHOL demo identifier. The kiosk looks it up in the local catalogue and opens the Loose Drop-Shoulder Tee. I can also type the same code or use a USB scanner in keyboard mode.”
+
+**0:33–0:58 · Explain the result.** “I’ll use the chart example: 63 centimetres at the chest, 59 at the shoulders and 67 in length. Regular returns size L for this cut. It matches the first two dimensions and is eight centimetres longer. The ranking shows that length adds 1.60 points. The warning tells me to check the length before trying it.”
+
+**0:58–1:16 · Finish.** “I’ll mark this useful and finish. The measured inputs clear. In the dashboard I can see this completed comparison and its elapsed time. It records no entered measurements.”
+
+**1:16–1:30 · Show the evidence.** “The Validation Lab links to KND’s charts and shows expected and actual outputs. The tests check the app and the calculation. A retailer pilot would measure whether that first suggested size helps shoppers.”
+
+## Five-minute competition pitch
+
+**0:00–0:45 · The problem.** “When shoppers walk into a store, they often know what feels right but have to translate that into the store’s size labels. A medium from one cut can differ from a medium from another. Our question is simple. Can we use the dimensions of a tee a shopper already likes to give them a better starting point? We built ThreadIQ Atelier at Team JHOL, VIT Vellore, around that decision. Today I’ll show the same reference tee producing different starting sizes across cuts.”
+
+**0:45–1:35 · Retail journey.** “Here is the browser kiosk. The customer starts a session and sees how their information is handled. They select a garment or identify it with a code. These demo IDs belong to our prototype. The dimensions come from the public KND size guide. The product code resolves to a known local chart. If I type an unknown code, the kiosk asks me to try again. For this example I’ll use the Loose Drop-Shoulder Tee. I can enter the demo code, use a keyboard-mode scanner or point a supported webcam at the printed QR card. Now I enter chest, shoulder and length from a tee laid flat. For the live demonstration I’ll use the chart example so we all start with the same measurements.”
+
+**1:35–2:30 · Recommendation.** “I select Regular and press Compare sizes. On this cut the result is L. The reference and candidate have the same chest and shoulder widths, but the candidate is eight centimetres longer. The rank table shows all five sizes and how much each dimension contributes. Chest counts for fifty percent, shoulders thirty, and length twenty. Multiplying eight by twenty percent gives a score contribution of 1.60. Regular uses what I entered. Snug and Roomy shift chest and shoulder targets. Across the catalogue that same reference gives M for the Sun-Fade Boxy Tee. This is the decision we want to make easier. The score describes measurement distance. Fit still depends on the actual garment, the fabric and what the shopper prefers.”
+
+**2:30–3:15 · Evidence.** “The chart library links to the source. We preserve the published flat dimensions and show the reported manufacturing tolerance. If a target falls beyond the chart, the kiosk flags it and asks the shopper to check or try it on. The Validation Lab has known examples and reruns the calculations in the browser. It also shows our latest automated test execution. Those checks give us evidence that the software implements the rule. Shopper trials would give us evidence about physical fit. That distinction matters when you bring the product into a real store.”
+
+**3:15–4:05 · Privacy and retailer value.** “I'll finish with feedback. The kiosk returns to the welcome screen and clears the measurements. The dashboard shows this actual completed comparison, the cut, the suggested size, the feedback tally and the elapsed time. The data comes from this tab's sessions. A future pilot could use that flow to learn where shoppers hesitate or where charts fail to cover common reference measurements. We have a separate camera experiment for framing guidance. It draws shoulder and hip landmarks locally once enabled. Sizing still uses the manual tee dimensions, since turning camera pixels into reliable centimetres would require a calibrated and tested method.”
+
+**4:05–5:00 · Pilot ask.** “Our proposal is a small assisted pilot with a retailer that can supply verified size charts and a list of garment codes. We would start with a few T-shirt cuts and a kiosk or tablet. Shoppers would record the first size they tried and the size they preferred. Staff could compare those outcomes with the standard size chart workflow. We would also record cases where the recommendation could not cover the shopper's reference. That gives us a way to decide whether ThreadIQ helps and where it needs work before expanding. We are looking for retailer and apparel-data partners to help design that pilot. What you saw today is a reproducible journey from a known garment to a transparent size ranking. The next milestone is learning how it performs with real shoppers.”

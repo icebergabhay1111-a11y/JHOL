@@ -1,0 +1,38 @@
+
+> test
+> node --test tests/*.test.js
+
+✔ Demo across stores and original inch values (11.2367ms)
+✔ body chart (2.6693ms)
+✔ missing unit (0.977ms)
+✔ ambiguous field (0.9759ms)
+✔ bad convention (1.0235ms)
+✔ missing value (0.9391ms)
+✔ negative (1.0003ms)
+✔ NaN (0.8071ms)
+✔ zero (0.8604ms)
+✔ text (1.0575ms)
+✔ infinity (0.7355ms)
+✔ duplicate (0.9222ms)
+✔ empty (5.929ms)
+✔ Snug and Roomy move the target and ranking (1.6026ms)
+✔ Source order for exact and near ties and inclusive alternative boundary (1.6357ms)
+✔ Signed language and tolerance (1.1308ms)
+✔ State keeps inputs across controls and clears stale results (2.1867ms)
+✔ Actual KND catalog matches all ten published rows to their own size (3.2983ms)
+✔ Product identifiers support typed and scanner text and reject unknown data (5.9128ms)
+✔ Measurement fields accept decimals and reject alternate numeric syntax (5.6298ms)
+✔ Rankings preserve weights and include warning dimensions (3.6085ms)
+✔ Catalogue rejects unsafe labels (1.9185ms)
+✔ Validation Lab specimens match independently specified expectations (2.6542ms)
+✔ Session event omits measurements and fresh state cannot produce an event (1.4675ms)
+✔ Dashboard accumulates real duration, ties and feedback without inputs (1.6609ms)
+✔ Camera denial has a manual fallback and tracks stop on reset (1.4652ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1206.3928
