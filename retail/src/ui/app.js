@@ -17,6 +17,7 @@ byId('demo').onclick = () => {
   const inputs = {chest:63,shoulder:59,length:67};
   for(const f of fields) byId(f).value = inputs[f];
   change({inputs});
+  if (matchMedia('(max-width:760px)').matches) byId('result').parentElement.scrollIntoView({block:'start'});
 };
 function change(patch) { state = update(state,patch); render(); }
 function detail(candidate,runner) {
@@ -49,3 +50,16 @@ function render() {
 }
 byId('tables').innerHTML = charts.map(c=>`<details><summary>${c.name}</summary><table><thead><tr><th>Size</th><th>Chest</th><th>Shoulder</th><th>Length</th></tr></thead><tbody>${c.rows.map(row=>`<tr><th>${row.size}</th>${fields.map(f=>`<td>${row[f]}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`).join('');
 render();
+
+// Draw the fabric mesh once, in the same coordinate space as the guides.
+let paths=''
+for(let k=0;k<2;k++)for(let i=0;i<140;i++){
+let d=''
+for(let j=0;j<=140;j++){
+let x=(k?i:j)*4,y=(k?j:i)*4,u=x-280,a=Math.abs(u),f=Math.sin(u/13+y/70)+.55*Math.sin(u/7-y/64),w=Math.min(1,a/105),s=Math.max(0,Math.min(1,(a-125)/38))
+d+=(j?'L':'M')+(x+w*f*3+s*Math.sign(u)*(180-y)*.32).toFixed(1)+' '+(y+10*Math.cos(u/92)+f*w*4-s*(a-135)*.38).toFixed(1)
+}
+paths+='<path d="'+d+'" opacity="'+(.45+.32*Math.sin(i*.31))+'"/>'
+}
+document.querySelector('#mesh').innerHTML=paths
+document.querySelector('#points').innerHTML=[[120,113],[440,113],[153,270],[407,270],[415,475],[445,112]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4"/>').join('')
