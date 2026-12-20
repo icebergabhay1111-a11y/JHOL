@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ThreadIQ · Garment comparison</title><link rel="stylesheet" href="/style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ThreadIQ by JHOL · 3D Fit Studio</title><meta name="description" content="Turn a tee in 3D, explore three cuts and compare your favourite T-shirt with published KND measurements."><link rel="stylesheet" href="/style.css"></head>
 <body><header><a class="brand" href="/">Thread<span>IQ</span> <small>by JHOL</small></a><nav aria-label="Main"><a href="/" aria-current="page">Fit studio</a><a href="/kiosk.html">Retail kiosk</a><a href="/dashboard.html">Dashboard</a><a href="/lab.html">Validation Lab</a></nav></header><main>
-<article class="hero"><div class="intro"><small>●　JHOL　 /　 FIT INTELLIGENCE</small><h1>Different cuts.<br><em>Same fit.</em></h1><p>Measure a favourite tee. Find the closest size across three KND cuts and see where each fit changes.</p><div class="links"><a class="cta" href="#studio">Compare garments　↓</a><a href="#source">Chart library ↘</a></div></div><figure><svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" aria-label="Digital T-shirt with shoulder, chest and length measurements" role="img">
-<defs><path id=tee d="M219 74 Q280 88 341 74 L445 112 Q468 123 521 232 L439 278 408 229 Q400 335 415 475 Q280 495 145 475 Q160 335 152 229 L121 278 39 232 Q92 123 115 112Z"/><clipPath id=mask><use href="#tee"/></clipPath><linearGradient id=light><stop stop-color="#bdff56" stop-opacity="0"/><stop offset=".5" stop-color="#bdff56"/><stop offset="1" stop-color="#bdff56" stop-opacity="0"/></linearGradient></defs>
-<g fill="none" stroke="#70846a"><path d="M5 35V5H35M525 5H555V35M5 525V555H35M525 555H555V525"/></g>
-<use href="#tee" fill="#14231a" stroke="#d2ffb5"/>
-<g clip-path="url(#mask)"><g id=mesh fill="none" stroke="#aeeb9a" stroke-width=".7"></g><g stroke="#deffca" fill="none"><path d="M120 108 Q153 150 152 229M440 108 Q407 150 408 229M140 462Q280 483 420 462M40 219L131 269M520 219L429 269"/><path fill="#111c14" stroke-width="3" d="M215 73C227 148 333 148 345 73Q280 89 215 73Z"/><path d="M226 75C243 132 317 132 334 75"/></g><rect id=scan x="30" y="105" width="500" height="2" fill="url(#light)"/></g>
-<g stroke="#beff56" stroke-dasharray="4 4"><path d="M120 113V50H440V113M153 270H407M415 475H500V112H445"/></g><g fill="#beff56" id=points></g>
-<g fill="#beff56" font-family="monospace" font-size="13" text-anchor="middle"><rect x="212" y="37" width="136" height="26" rx="5" fill="#10180f"/><text x="280" y="55">SHOULDER 59 cm</text><rect x="222" y="257" width="116" height="26" rx="5" fill="#10180f"/><text x="280" y="275">CHEST 63 cm</text><g transform="translate(500 356) rotate(90)"><rect x="-63" y="-13" width="126" height="26" rx="5" fill="#10180f"/><text y="5">LENGTH 67 cm</text></g><text x="280" y="535" letter-spacing="2">FIG. 01　 /　 BOXY TEE · M</text></g></svg></figure></article>
+<article class="campaign">
+<img src="/orbit.webp" fetchpriority="high" alt="JHOL concept look in a charcoal drop-shoulder tee with a lime orbital back print">
+<div class="story"><small>●　 JHOL　 /　 STREETWEAR SERIES　 01</small><h1>Own your<br><em>fit.</em></h1><p>See the cut in 3D. Find your size using a tee you already love.</p>
+<div class="links"><a class="cta" href="#showroom">Explore in 3D　↘</a><a href="#studio">Find my size　↓</a></div></div>
+<a class="tag" href="#showroom"><span>＋</span> Orbit tee　 /　 360°</a></article>
+<article id="showroom">
+<div class="stage">
+<canvas id="tee3d" width="640" height="640" tabindex="0" aria-label="3D T-shirt. Drag horizontally or use left and right arrow keys to rotate."></canvas>
+<div class="turn"><button aria-label="Rotate left" id="left">←</button><span>DRAG TO ROTATE</span><button id="right" aria-label="Rotate right">→</button></div></div>
+<div class="config"><small>01　 /　 3D SHOWROOM</small><h2>Orbit tee<em>.</em></h2>
+<p>Explore a JHOL concept print on three cuts. The model illustrates the shape. Size comparisons use KND garment charts.</p>
+<div class="colors"><button aria-label="Charcoal" aria-pressed="true"></button><button aria-label="Bone" aria-pressed="false"></button><button aria-label="Cobalt" aria-pressed="false"></button><span id="tone">Charcoal</span></div>
+<label for="cut">Choose a cut</label><select id="cut"></select>
+<div id="dims" aria-live="polite"></div><div class="links"><a class="cta" href="#studio">Find my size　↓</a><a href="#source">Chart library ↘</a></div></div></article>
 <div class="grid" id="studio"><section><div class="heading"><h2>Your reference tee</h2><button id="demo">Use chart example</button></div><p>Lay the tee flat and unstretched. Measure in centimetres.</p>
 <div id="inputs"></div><fieldset><legend>Fit preference</legend><div id="fits"></div></fieldset>
 <fieldset><legend>Compare with</legend><div id="stores"></div></fieldset></section>
