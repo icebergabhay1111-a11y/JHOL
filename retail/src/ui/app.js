@@ -53,4 +53,5 @@ render();
 
 
 import {showroom} from './showroom.js';
-showroom(charts);
+import {heroReveal} from './hero.js';
+showroom(charts,heroReveal);

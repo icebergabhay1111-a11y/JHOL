@@ -9,7 +9,7 @@ const publicFiles = [
   'style.css', 'retail.css', 'atelier.svg', 'orbit.webp', 'jersey.webp', 'src/ui/showroom.js', 'build-report.pdf',
   'src/data/charts.js', 'src/data/specimens.js',
   'src/engine/match.js', 'src/engine/retail.js',
-  'src/ui/app.js', 'src/ui/camera.js', 'src/ui/dashboard.js',
+  'src/ui/app.js', 'src/ui/hero.js', 'src/ui/camera.js', 'src/ui/dashboard.js',
   'src/ui/kiosk.js', 'src/ui/lab.js', 'src/ui/metrics.js',
   'src/ui/pose.js', 'src/ui/state.js', 'src/ui/visuals.js',
   'vendor/jsQR.js', 'vendor/jsQR-LICENSE.txt',

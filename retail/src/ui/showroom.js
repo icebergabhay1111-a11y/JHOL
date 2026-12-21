@@ -1,6 +1,6 @@
 // Orthographic turntable. Intersect each viewing ray with the torso and
 // sleeve cross sections, then sample the visible side of the cotton atlas.
-export function showroom(charts) {
+export function showroom(charts, onReady) {
   const id = name => document.getElementById(name);
   const canvas=id('tee3d'), ctx=canvas.getContext('2d'), N=canvas.width;
   const frame=ctx.createImageData(N,N), pixels=frame.data, depth=new Float32Array(N*N);
@@ -16,6 +16,7 @@ export function showroom(charts) {
     paint.drawImage(photo,0,0);
     atlas=paint.getImageData(0,0,width,buffer.height).data;
     model();
+    onReady?.((target,viewAngle)=>{const previousColor=color;color=0;try{draw(viewAngle,target)}finally{color=previousColor}});
   };
   photo.src='/jersey.webp';
   function model(){
@@ -83,10 +84,10 @@ export function showroom(charts) {
     }
     requestDraw();
   }
-  function requestDraw(){if(!pending){pending=true;requestAnimationFrame(draw)}}
-  function draw(){
-    pending=false;
-    const ca=cos(angle),sa=sin(angle);
+  function requestDraw(){if(!pending){pending=true;requestAnimationFrame(()=>draw())}}
+  function draw(viewAngle=angle, target=ctx){
+    if(target===ctx)pending=false;
+    const ca=cos(viewAngle),sa=sin(viewAngle);
     depth.fill(-Infinity);pixels.fill(0);
     for(const {y,line,front,back,a,b,cx} of rows){
       const radius=hypot(a*ca,b*sa), center=N/2+cx*ca;
@@ -171,7 +172,7 @@ export function showroom(charts) {
           }
       }
     }
-    ctx.putImageData(frame,0,0);
+    target.putImageData(frame,0,0);
   }
   id('frontView').onclick=()=>{angle=0;requestDraw()};
   id('backView').onclick=()=>{angle=PI;requestDraw()};
