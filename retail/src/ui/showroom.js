@@ -6,7 +6,7 @@ export function showroom(charts) {
   const frame=ctx.createImageData(N,N), pixels=frame.data, depth=new Float32Array(N*N);
   const cut=id('cut'), swatches=[...document.querySelectorAll('.colors button')];
   const {sin,cos,PI,abs,max,min,hypot}=Math;
-  let angle=PI, color=0, pending=false, atlas, width, rows=[];
+  let angle=PI, color=0, pending=false, atlas, width, rows=[], sleeveFaces=[], cuffOpenings=[];
   const photo=new Image();
   photo.onload=()=>{
     const buffer=document.createElement('canvas');
@@ -22,7 +22,7 @@ export function showroom(charts) {
     const row=charts[cut.selectedIndex].rows[1], w=row.chest/2,h=row.length;
     id('dims').textContent='Size M  ·  '+row.chest+' cm chest width  /  '+row.shoulder+' cm shoulders  /  '+h+' cm long';
     if(!atlas)return;
-    rows=[];
+    rows=[]; sleeveFaces=[]; cuffOpenings=[];
     const unit=width/760,scale=N*.00216,sy=scale*h/73,sx=scale*w/30;
     for(let y=0;y<N;y++){
       const t=(y-N/2)/sy+190;
@@ -55,18 +55,29 @@ export function showroom(charts) {
       };
       const [f,b]=spans;
       add([f[0][0],f[1][0]],[b[1][0],b[0][0]],min(50,18+max(0,t-14)*.65)+2*sin(t/31));
-      for(const side of [0,1]){
-        const front=f[side],back=b[1-side];
-        if(t<218&&abs(front[1]-front[0])>1){
-          const s=side?1:-1;
-          const c=((front[0]+front[1])/2/unit-191)*sx;
-          const r=abs(front[1]-front[0])*.5/unit*sx;
-          const overlap=min(12*scale,r*.55);
-          add(side ? front : [...front].reverse(),side ? back : [...back].reverse(),35);
-          const sleeve=rows.at(-1);
-          sleeve.cx=c-s*overlap/2;
-          sleeve.a=r+overlap/2;
-          sleeve.b=min(36*scale,sleeve.a*1.22);
+    }
+    // Sewn tubular sleeves: separate exterior and inner walls join at an
+    // annular cuff. No disc spans the opening. Coordinates match the atlas.
+    for (const sign of [-1, 1]) {
+      const segments=64, rings=36;
+      const point=(t,a,inside)=>{
+        const end=43+(1-t)*23-(inside?2:0);
+        const depthRadius=(35-15*(1-t)-(inside?2:0))*scale;
+        const fold=1+.025*sin(5*a+t*4)*(1-t);
+        const ax=51+92*t+end*.78*cos(a)*fold;
+        const ay=78+109*t-end*.63*cos(a)*fold;
+        return [sign*ax*sx,(ay-190)*sy+N/2,depthRadius*sin(a)*fold,sign*ax,ay,inside];
+      };
+      cuffOpenings.push({sign,edge:Array.from({length:segments},(_,k)=>point(1,k*2*PI/segments,true))});
+      for(let j=0;j<rings;j++)for(let k=0;k<segments;k++){
+        const t=j/rings,t2=(j+1)/rings,a=k*2*PI/segments,a2=(k+1)*2*PI/segments;
+        for(const inside of [false,true]){
+          const v0=point(t,a,inside),v1=point(t,a2,inside),v2=point(t2,a2,inside),v3=point(t2,a,inside);
+          sleeveFaces.push([v0,v1,v2],[v0,v2,v3]);
+        }
+        if(j===rings-1){
+          const a0=point(1,a,false),a1=point(1,a2,false),b0=point(1,a,true),b1=point(1,a2,true);
+          sleeveFaces.push([a0,a1,b1],[a0,b1,b0]);
         }
       }
     }
@@ -101,6 +112,63 @@ export function showroom(charts) {
           if(print){R=G=B=245}else{R=cobalt;G=cobalt+25;B=191+(l-58)*1.42}
         }
         pixels[i*4]=R*shade;pixels[i*4+1]=G*shade;pixels[i*4+2]=B*shade;pixels[i*4+3]=255;
+      }
+    }
+    // Draw the open sleeve surfaces using the same depth buffer as the torso.
+    const unit=width/760;
+    const transform=([x,y,z,u,v,inner])=>[N/2+x*ca+z*sa,y,z*ca-x*sa,u,v,z,inner];
+    for(const triangle of sleeveFaces){
+      const [a,b,c]=triangle.map(transform),dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;
+      if(abs(det)<.005)continue;
+      const lx=max(0,Math.ceil(min(a[0],b[0],c[0]))),rx=min(N-1,Math.floor(max(a[0],b[0],c[0])));
+      const ly=max(0,Math.ceil(min(a[1],b[1],c[1]))),ry=min(N-1,Math.floor(max(a[1],b[1],c[1])));
+      for(let y=ly;y<=ry;y++)for(let x=lx;x<=rx;x++){
+        const u=((x-a[0])*ey-(y-a[1])*ex)/det,v=((y-a[1])*dx-(x-a[0])*dy)/det,w=1-u-v;
+        if(min(u,v,w)<0)continue;
+        const z=a[2]*w+b[2]*u+c[2]*v,i=y*N+x;
+        if(z<=depth[i])continue;
+        const px=a[3]*w+b[3]*u+c[3]*v,py=a[4]*w+b[4]*u+c[4]*v;
+        if(abs(px)<80)continue; // torso owns the overlapping shoulder fabric
+        const back=a[5]*w+b[5]*u+c[5]*v<0;
+        let tx=(back?570-px:191+px)*unit,ty=py*unit;
+        let j=(Math.round(ty)*width+Math.round(tx))*4;
+        // Where the atlas silhouette is narrower than the 3D sleeve,
+        // extend edge fabric instead of painting white background.
+        for(let k=0;k<36&&atlas[j]>224&&atlas[j+1]>224&&atlas[j+2]>224;k++){
+          tx+=(back?Math.sign(px):-Math.sign(px))*unit;
+          j=(Math.round(ty)*width+Math.round(tx))*4;
+        }
+        let R=atlas[j]||48,G=atlas[j+1]||48,B=atlas[j+2]||48;
+        const l=(R+G+B)/3;
+        if(l>220){R=G=B=52}
+        if(color===1){R=min(245,212+1.18*(l-58));G=R*.969;B=R*.884}
+        if(color===2){R=41+.68*(l-58);G=R+25;B=191+(l-58)*1.42}
+        // Interior wall is in ambient shadow, with a subtly lighter rim.
+        const inner=a[6]&&b[6]&&c[6],rim=a[6]!==b[6]||a[6]!==c[6];
+        const shade=inner?.24:rim?.62:.9+.1*abs(ca);
+        pixels[i*4]=R*shade;pixels[i*4+1]=G*shade;pixels[i*4+2]=B*shade;pixels[i*4+3]=255;
+        depth[i]=z;
+      }
+    }
+    // Ambient occlusion: rays looking into a cuff see shaded interior
+    // cloth, including the torso wall behind it. This does not fill the hole.
+    for(const {sign,edge} of cuffOpenings){
+      const visibility=-sign*sa;
+      if(visibility<.1)continue;
+      const ring=edge.map(transform),a=ring.reduce((sum,p)=>sum.map((q,i)=>q+p[i]/ring.length),[0,0,0,0,0,0,0]);
+      for(let k=0;k<ring.length;k++){
+        const b=ring[k],c=ring[(k+1)%ring.length],dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;
+        if(abs(det)<.005)continue;
+        for(let y=max(0,Math.ceil(min(a[1],b[1],c[1])));y<=min(N-1,Math.floor(max(a[1],b[1],c[1])));y++)
+          for(let x=max(0,Math.ceil(min(a[0],b[0],c[0])));x<=min(N-1,Math.floor(max(a[0],b[0],c[0])));x++){
+            const u=((x-a[0])*ey-(y-a[1])*ex)/det,v=((y-a[1])*dx-(x-a[0])*dy)/det,w=1-u-v;
+            if(min(u,v,w)<0)continue;
+            const i=y*N+x,z=w*a[2]+u*b[2]+v*c[2];
+            if(pixels[i*4+3]&&depth[i]<z-2){
+              const light=1-.63*min(1,visibility*1.8);
+              for(let j=0;j<3;j++)pixels[i*4+j]*=light;
+            }
+          }
       }
     }
     ctx.putImageData(frame,0,0);
