@@ -11,15 +11,16 @@
 <div class="focus-frame"></div></div>
 <div class="hero-pointer" aria-hidden="true"><i></i></div>
 <div class="story"><small>●　 JHOL　 /　 STREETWEAR SERIES　 01</small><h1>Own your<br><em>fit.</em></h1><p>See the cut in 3D. Find your size using a tee you already love.</p>
-<div class="links"><a class="cta" href="#showroom">Explore in 3D　↘</a><a href="#studio">Find my size　↓</a></div></div>
+<div class="links"><a class="cta" href="#showroom">See it on the model　↘</a><a href="#studio">Find my size　↓</a></div></div>
 <button id="introControl" class="intro-control" type="button" hidden>Replay reveal ↻</button>
 <a class="tag" href="#showroom"><span>＋</span> Orbit tee　 /　 360°</a></article>
 <article id="showroom">
-<div class="stage">
+<div class="gallery"><div class="view-switch"><button id="wear" aria-pressed="true">On model</button><button id="spin" aria-pressed="false">360° view</button></div>
+<div id="look"></div><div class="stage" hidden>
 <canvas id="tee3d" width="860" height="860" tabindex="0" aria-label="3D T-shirt. Drag horizontally or use left and right arrow keys to rotate."></canvas>
 <div class="turn"><button id="frontView">Front</button><button aria-label="Rotate left" id="left">←</button><span>DRAG TO ROTATE</span><button id="right" aria-label="Rotate right">→</button><button id="backView">Back</button></div></div>
-<div class="config"><small>01　 /　 3D SHOWROOM</small><h2>Orbit tee<em>.</em></h2>
-<p>Explore a JHOL concept print on three cuts. The model illustrates the shape. Size comparisons use KND garment charts.</p>
+</div><div class="config"><small>01　 /　 3D SHOWROOM</small><h2>Orbit tee<em>.</em></h2>
+<p>Preview each cut on a model or turn the tee in 3D. These looks are illustrative. Your size comes from KND garment charts.</p>
 <div class="colors"><button aria-label="Charcoal" aria-pressed="true"></button><button aria-label="Bone" aria-pressed="false"></button><button aria-label="Cobalt" aria-pressed="false"></button><span id="tone">Charcoal</span></div>
 <label for="cut">Choose a cut</label><select id="cut"></select>
 <div id="dims" aria-live="polite"></div><div class="links"><a class="cta" href="#studio">Find my size　↓</a><a href="#source">Chart library ↘</a></div></div></article>

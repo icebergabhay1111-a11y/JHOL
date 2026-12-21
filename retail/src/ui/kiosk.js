@@ -6,6 +6,9 @@ import {poseTask} from './pose.js';
 import {record} from './metrics.js';
 
 const get = id => document.getElementById(id);
+import {fitModel} from './model.js';
+const welcomeLook=fitModel(get('welcomeLook')), chosenLook=fitModel(get('chosenLook'));
+welcomeLook('A',0);
 const screens = ['welcome','consent','product','measure','result'];
 const labels = {chest:'Chest, pit to pit',shoulder:'Shoulder, seam to seam',length:'Length, shoulder to hem'};
 let state = freshSession();
@@ -79,6 +82,7 @@ function choose(code) {
   get('chosen').textContent = chart.brand+' · '+chart.name+' · '+chart.code;
   get('code').value = '';
   show('measure');
+  chosenLook(chart.id,charts.indexOf(chart));
 }
 for (const chart of charts) {
   const button = document.createElement('button');

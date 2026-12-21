@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'netlify-dist');
 const publicFiles = [
-  'index.html', 'kiosk.html', 'dashboard.html', 'lab.html',
+  'src/ui/model.js', ...'ABC'.split('').flatMap(c=>[0,1,2].map(i=>'model'+c+i+'.webp')), 'index.html', 'kiosk.html', 'dashboard.html', 'lab.html',
   'style.css', 'retail.css', 'atelier.svg', 'orbit.webp', 'jersey.webp', 'src/ui/showroom.js', 'build-report.pdf',
   'src/data/charts.js', 'src/data/specimens.js',
   'src/engine/match.js', 'src/engine/retail.js',

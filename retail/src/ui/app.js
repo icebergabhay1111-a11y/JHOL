@@ -55,3 +55,22 @@ render();
 import {showroom} from './showroom.js';
 import {heroReveal} from './hero.js';
 showroom(charts,heroReveal);
+
+import {fitModel} from './model.js';
+const look=byId('look'),stage=document.querySelector('.stage'),preview=fitModel(look);
+function view(wear){
+  look.hidden=!wear;stage.hidden=wear;
+  byId('wear').setAttribute('aria-pressed',String(wear));
+  byId('spin').setAttribute('aria-pressed',String(!wear));
+}
+function dress(){
+  const tone=[...document.querySelectorAll('.colors button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  preview(byId('cut').value,Math.max(0,tone));
+}
+byId('wear').onclick=()=>{view(true);dress()};
+byId('spin').onclick=()=>view(false);
+document.querySelectorAll('.campaign .tag').forEach(a=>a.addEventListener('click',()=>view(false)));
+document.querySelector('.colors').addEventListener('click',e=>{if(e.target.closest('button'))dress()});
+byId('cut').addEventListener('change',dress);
+byId('stores').addEventListener('change',()=>{view(true);dress()});
+dress();

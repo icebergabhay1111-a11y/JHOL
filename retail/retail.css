@@ -18,3 +18,9 @@
 .retail footer{line-height:2}
 .retail table{overflow-wrap:normal;min-width:430px}
 @media(max-width:720px){#welcome{padding:28px 22px 270px;background-position:center bottom;background-size:auto 255px,100% 100%}.retail section{padding:20px}.retail button{max-width:100%}.retail .metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:12px;font-size:14px}.metric strong{font-size:22px}}
+
+.retail #welcome{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;background:#141916;padding:clamp(20px,4vw,44px)}
+#welcome h1{font-size:clamp(38px,5vw,68px)}
+#chosenLook{max-width:360px;float:right;width:40%;margin:0 0 20px 28px}
+#measurements{display:flow-root}
+@media(max-width:720px){.retail #welcome{grid-template-columns:1fr;gap:20px}#chosenLook{float:none;width:100%;margin:12px auto 20px}}
